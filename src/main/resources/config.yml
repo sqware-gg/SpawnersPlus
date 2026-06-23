@@ -1,0 +1,676 @@
+# SpawnersPlus
+# Text fields support legacy color codes (&a) and hex colors (&#2b98fd).
+# Duration fields support readable values: 5s, 30s, 5m, 2h, 7d.
+config-version: 6
+
+storage:
+  save-interval-seconds: 300
+  # If true, inventory overflow from collect actions drops at the player.
+  drop-overflow-items: true
+
+interaction:
+  # Caps manual Dump All so one click cannot create thousands of item entities.
+  # Remaining stored loot stays in the spawner for later collection.
+  max-dump-stacks: 54
+
+generation:
+  # How often the plugin checks placed spawners.
+  tick-interval-ticks: 20
+  # Limits burst generation after lag spikes or restarts.
+  max-cycles-per-run: 3
+  # DonutSMP-style behavior: spawners only work while a player is nearby.
+  require-nearby-player: true
+  particles:
+    enabled: true
+    # Spawned once after a tick actually adds stored loot. Set count to 0 to disable.
+    type: HAPPY_VILLAGER
+    count: 4
+    y-offset: 1.05
+    offset-x: 0.25
+    offset-y: 0.15
+    offset-z: 0.25
+    speed: 0.0
+
+blocks:
+  spawner-material: SPAWNER
+  item-material: SPAWNER
+  # Vanilla dungeon/trial/other naturally generated spawners are ignored unless
+  # they are explicitly converted with /spawnersplus setblock or replaced by a
+  # tagged Spawners+ item.
+  # SpawnersPlus never exposes an inventory to hoppers. This value is documentation
+  # for config readers and kept false intentionally.
+  hopper-auto-extract: false
+
+break:
+  drop-spawner-items: true
+  # Prevents vanilla spawner XP from custom Spawners+ blocks being farmed by
+  # repeatedly placing and breaking tracked spawners.
+  drop-experience: false
+  # Prevents accidental loss or huge item-entity bursts. Players should collect
+  # the virtual storage before breaking a custom spawner.
+  require-empty-storage: true
+  drop-stored-items: false
+
+shop:
+  enabled: true
+  # Use Vault for shard/economy purchases. Put your shards economy behind Vault if needed.
+  currency-name: shards
+
+upgrades:
+  enabled: true
+  storage:
+    enabled: true
+    tiers:
+      starter:
+        1:
+          capacity-multiplier: 1.5
+          cost: 10000.0
+        2:
+          capacity-multiplier: 2.0
+          cost: 25000.0
+        3:
+          capacity-multiplier: 3.0
+          cost: 60000.0
+      utility:
+        1:
+          capacity-multiplier: 1.5
+          cost: 25000.0
+        2:
+          capacity-multiplier: 2.0
+          cost: 60000.0
+        3:
+          capacity-multiplier: 3.0
+          cost: 150000.0
+      premium:
+        1:
+          capacity-multiplier: 1.5
+          cost: 50000.0
+        2:
+          capacity-multiplier: 2.0
+          cost: 125000.0
+        3:
+          capacity-multiplier: 3.0
+          cost: 300000.0
+  speed:
+    enabled: true
+    tiers:
+      starter:
+        1:
+          speed-multiplier: 1.10
+          cost: 25000.0
+        2:
+          speed-multiplier: 1.20
+          cost: 75000.0
+        3:
+          speed-multiplier: 1.30
+          cost: 175000.0
+      utility:
+        1:
+          speed-multiplier: 1.10
+          cost: 60000.0
+        2:
+          speed-multiplier: 1.20
+          cost: 150000.0
+      premium:
+        1:
+          speed-multiplier: 1.10
+          cost: 125000.0
+        2:
+          speed-multiplier: 1.15
+          cost: 300000.0
+  range:
+    enabled: true
+    tiers:
+      starter:
+        1:
+          range: 20
+          cost: 20000.0
+        2:
+          range: 24
+          cost: 60000.0
+        3:
+          range: 32
+          cost: 150000.0
+      utility:
+        1:
+          range: 20
+          cost: 50000.0
+        2:
+          range: 24
+          cost: 125000.0
+      premium:
+        1:
+          range: 20
+          cost: 100000.0
+        2:
+          range: 24
+          cost: 250000.0
+  stack-permits:
+    enabled: true
+    # Charged once for every spawner added to an existing stack.
+    cost:
+      starter: 15000.0
+      utility: 50000.0
+      premium: 150000.0
+  collect:
+    enabled: true
+    tiers:
+      1:
+        display-name: "Same-world Remote Collect"
+        icon: ENDER_CHEST
+        cost: 125000.0
+      2:
+        display-name: "Anywhere Remote Collect"
+        icon: ENDER_EYE
+        cost: 300000.0
+      3:
+        display-name: "Collect All Owned"
+        icon: NETHER_STAR
+        cost: 750000.0
+  cosmetics:
+    enabled: true
+    hologram:
+      enabled: true
+      min-tier: 4
+      y-offset: 1.65
+      lines:
+        - "&#2b98fd{spawner}"
+        - "&7Stack &f{stack} &8| &7Stored &f{stored}&8/&f{capacity}"
+        - "&7Speed &f{speed_multiplier} &8| &7Range &f{range}"
+        - "&7Lifetime &f{lifetime_drops}"
+    tiers:
+      1:
+        display-name: "&#FEE75CNameplate"
+        icon: NAME_TAG
+        cost: 25000.0
+        required-drops: 0
+        lore:
+          - "&7Adds a cosmetic prestige marker."
+      2:
+        display-name: "&#CD7F32Bronze Particle Skin"
+        icon: COPPER_INGOT
+        cost: 75000.0
+        required-drops: 10000
+        lore:
+          - "&7Unlocked after &f10,000 &7lifetime drops."
+      3:
+        display-name: "&#C0C0C0Silver Sound Skin"
+        icon: AMETHYST_SHARD
+        cost: 100000.0
+        required-drops: 50000
+        lore:
+          - "&7Unlocked after &f50,000 &7lifetime drops."
+      4:
+        display-name: "&#FFD700Gold Stats Skin"
+        icon: GOLD_INGOT
+        cost: 250000.0
+        required-drops: 100000
+        lore:
+          - "&7Unlocked after &f100,000 &7lifetime drops."
+      5:
+        display-name: "&#EB459EMythic Prestige Frame"
+        icon: NETHER_STAR
+        cost: 1000000.0
+        required-drops: 500000
+        lore:
+          - "&7Unlocked after &f500,000 &7lifetime drops."
+
+gui:
+  title-shop: "&#2b98fdSpawners+ Shop"
+  title-spawner: "&#2b98fdSpawner Storage"
+  shop:
+    size: 54
+    # Slot ranges and comma-separated slots are supported, for example "0-44" or "10-16,19-25".
+    spawner-slots: "0-44"
+    buttons:
+      previous:
+        slot: 45
+        material: ARROW
+        name: "&#2b98fdPrevious Page"
+        lore:
+          - "&7Page &f{page}&8/&f{pages}"
+      refresh:
+        slot: 49
+        material: SUNFLOWER
+        name: "&#2b98fdRefresh"
+        lore:
+          - "&7Reload this page."
+      next:
+        slot: 53
+        material: ARROW
+        name: "&#2b98fdNext Page"
+        lore:
+          - "&7Page &f{page}&8/&f{pages}"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&#ED4245No spawners"
+        lore:
+          - "&7Add spawners in config.yml."
+  spawner:
+    size: 54
+    drop-slots: "0-35"
+    buttons:
+      previous:
+        slot: 45
+        material: ARROW
+        name: "&#2b98fdPrevious Page"
+        lore:
+          - "&7Page &f{page}&8/&f{pages}"
+      storage-upgrade:
+        slot: 36
+        material: BARREL
+        name: "&#57F287Storage Upgrade"
+      storage-maxed:
+        material: BARRIER
+        name: "&#57F287Storage Maxed"
+        lore:
+          - "&7Current Capacity: &f{capacity}"
+          - "&7This spawner already has the best"
+          - "&7configured storage upgrade."
+      speed-upgrade:
+        slot: 37
+        material: SUGAR
+        name: "&#FEE75CSpeed Upgrade"
+      speed-maxed:
+        material: BARRIER
+        name: "&#57F287Speed Maxed"
+        lore:
+          - "&7Current Interval: &f{interval}"
+          - "&7This spawner already has the best"
+          - "&7configured speed upgrade."
+      range-upgrade:
+        slot: 38
+        material: SPYGLASS
+        name: "&#2b98fdRange Upgrade"
+      range-maxed:
+        material: BARRIER
+        name: "&#57F287Range Maxed"
+        lore:
+          - "&7Current Range: &f{range} blocks"
+          - "&7This spawner already has the best"
+          - "&7configured range upgrade."
+      stack-permit:
+        slot: 39
+        material: ANVIL
+        name: "&#FEE75CStack More"
+        lore:
+          - "&7Current Stack: &f{stack}&8/&f{max_stack}"
+          - "&7Permit Cost: &#FEE75C{stack_permit_cost} &7per +1"
+          - ""
+          - "&7Hold matching spawner items, then"
+          - "&7sneak-right-click this block to stack."
+      collect-upgrade:
+        slot: 40
+        material: ENDER_CHEST
+        name: "&#A78BFARemote Collect"
+      collect-maxed:
+        material: BARRIER
+        name: "&#57F287Remote Collect Maxed"
+        lore:
+          - "&7Current: &f{collect}"
+          - "&7This spawner has every configured"
+          - "&7remote collection upgrade."
+      collect-all:
+        slot: 41
+        material: CHEST
+        name: "&#57F287Collect All"
+        lore:
+          - "&7Move stored loot into your inventory."
+      status:
+        slot: 42
+        material: COMPARATOR
+        name: "&#2b98fdSpawner Status"
+        use-cosmetic-icon: true
+      dump-all:
+        # Hidden by default. Dumping virtual storage into item entities is best
+        # kept as an admin/emergency action, not the normal player flow.
+        slot: -1
+        material: DROPPER
+        name: "&#FEE75CDump All"
+        lore:
+          - "&7Drop stored loot above the spawner."
+      cosmetic-upgrade:
+        slot: 44
+        material: NAME_TAG
+        name: "&#A78BFACosmetics"
+      cosmetic-maxed:
+        material: NETHER_STAR
+        name: "&#57F287Cosmetics Maxed"
+        lore:
+          - "&7Current: &f{cosmetic}"
+          - "&7This spawner has every configured"
+          - "&7cosmetic prestige upgrade."
+      next:
+        slot: 53
+        material: ARROW
+        name: "&#2b98fdNext Page"
+        lore:
+          - "&7Page &f{page}&8/&f{pages}"
+  shop-spawner-lore:
+    - "[description]"
+    - ""
+    - "&7Cost: &#FEE75C{cost}"
+    - "&7Interval: &f{interval}"
+    - "&7Player Range: &f{range}"
+    - "&7Storage: &f{capacity} items per stack"
+    - "&7Max Stack: &f{max_stack}"
+    - ""
+    - "&#57F287Click to buy one."
+  stored-drop-lore:
+    - "&7Stored: &#57F287{stored}"
+    - "&7Material: &f{material}"
+    - ""
+    - "&#57F287Left-click to collect a stack."
+    - "&#57F287Right-click to collect all of this drop."
+  spawner-item-lore:
+    - "&7Entityless loot generator."
+    - "&7Type: &f{spawner}"
+    - "&7Class: &f{class}"
+    - "&7Interval: &f{interval}"
+    - "&7Range: &f{range}"
+    - "&7Speed: &f{speed_multiplier} &8(Tier {speed_tier})"
+    - "&7Collect: &f{collect}"
+    - "&7Storage: &f{capacity} items &8(Tier {storage_tier}, {storage_multiplier})"
+    - "&7Stack: &f{stack}&8/&f{max_stack}"
+    - "&7Cosmetic: &f{cosmetic}"
+    - "&7Lifetime Drops: &f{lifetime_drops}"
+    - ""
+    - "&7Place to create a virtual drop spawner."
+  status-lore:
+    - "&7Type: &f{spawner}"
+    - "&7Location: &f{location}"
+    - "&7Stack: &#57F287{stack}"
+    - "&7Stored: &f{stored}&8/&f{capacity} &8({fill_percent}%)"
+    - "&7Remaining: &f{remaining}"
+    - "&7Interval: &f{interval}"
+    - "&7Next Drop: &f{next}"
+    - "&7Range: &f{range}"
+    - "&7Speed Tier: &f{speed_tier} &8({speed_multiplier})"
+    - "&7Range Tier: &f{range_tier}"
+    - "&7Collect: &f{collect}"
+    - "&7Class: &f{class}"
+    - "&7Storage Tier: &f{storage_tier} &8({storage_multiplier})"
+    - "&7Cosmetic: &f{cosmetic}"
+    - "&7Lifetime Drops: &f{lifetime_drops}"
+  storage-upgrade-lore:
+    - "&7Current Tier: &f{storage_tier}"
+    - "&7Current Capacity: &f{capacity}"
+    - "&7Next Tier: &f{next_storage_tier}"
+    - "&7Next Effect: &f{next_storage_multiplier}"
+    - "&7Cost: &#FEE75C{next_storage_cost}"
+    - ""
+    - "&#57F287Click to buy."
+  speed-upgrade-lore:
+    - "&7Current Tier: &f{speed_tier}"
+    - "&7Current Interval: &f{interval}"
+    - "&7Next Tier: &f{next_speed_tier}"
+    - "&7Next Effect: &f{next_speed_multiplier}"
+    - "&7Next Interval: &f{next_speed_interval}"
+    - "&7Cost: &#FEE75C{next_speed_cost}"
+    - ""
+    - "&#FEE75CClick to buy."
+  range-upgrade-lore:
+    - "&7Current Tier: &f{range_tier}"
+    - "&7Current Range: &f{range}"
+    - "&7Next Tier: &f{next_range_tier}"
+    - "&7Next Range: &f{next_range}"
+    - "&7Cost: &#FEE75C{next_range_cost}"
+    - ""
+    - "&#2b98fdClick to buy."
+  stack-permit-lore:
+    - "&7Current Stack: &f{stack}&8/&f{max_stack}"
+    - "&7Permit Cost: &#FEE75C{stack_permit_cost} &7per +1"
+    - ""
+    - "&7Hold matching spawner items, then"
+    - "&7sneak-right-click this block to stack."
+  collect-upgrade-lore:
+    - "&7Current: &f{collect}"
+    - "&7Current Tier: &f{collect_tier}"
+    - "&7Next: &f{next_collect}"
+    - "&7Cost: &#FEE75C{next_collect_cost}"
+    - ""
+    - "&7Tier 1: collect by index in same world."
+    - "&7Tier 2: collect by index anywhere."
+    - "&7Tier 3: /spawners remote all."
+    - ""
+    - "&#A78BFAClick to buy."
+  cosmetic-upgrade-lore:
+    - "&7Current: &f{cosmetic}"
+    - "&7Lifetime Drops: &f{lifetime_drops}"
+    - "&7Next: &f{next_cosmetic}"
+    - "&7Required Drops: &f{next_cosmetic_required_drops}"
+    - "&7Drops Remaining: &f{next_cosmetic_remaining_drops}"
+    - "&7Cost: &#FEE75C{next_cosmetic_cost}"
+    - ""
+    - "&#A78BFAClick to unlock."
+
+messages:
+  prefix: "&#2b98fdSpawners+ &8> &7"
+  no-permission: "&#ED4245You do not have permission to do that."
+  players-only: "&#ED4245Only players can use that."
+  invalid-player: "&#ED4245That player is not online."
+  invalid-spawner: "&#ED4245That spawner type does not exist."
+  invalid-drop: "&#ED4245This spawner does not store a drop named &f{drop}&#ED4245."
+  invalid-amount: "&#ED4245Enter a positive whole number."
+  no-target-block: "&#ED4245Look at a block within 8 blocks first."
+  no-target-spawner: "&#ED4245Look at a Spawners+ spawner within 8 blocks first."
+  not-tracked: "&#ED4245That block is not a Spawners+ spawner."
+  shop-disabled: "&#ED4245Spawner purchases are disabled."
+  economy-unavailable: "&#ED4245No Vault economy provider is available."
+  not-enough-money: "&#ED4245You need &f{cost} &#ED4245for that purchase."
+  transaction-failed: "&#ED4245Economy transaction failed: &f{reason}"
+  bought: "&7Bought &f{amount} &#2b98fd{spawner} &7spawner(s) for &f{cost}&7."
+  given: "&7Gave &f{amount} &#2b98fd{spawner} &7spawner item(s) to &f{player}&7."
+  received: "&7You received &f{amount} &#2b98fd{spawner} &7spawner item(s)."
+  placed: "&7Placed a &#2b98fd{spawner} &7spawner."
+  stacked: "&7Added &f{amount} &7to this &#2b98fd{spawner}&7 stack for &f{cost}&7. Stack: &f{stack}&7."
+  stack-full: "&#ED4245That spawner stack is already at its maximum."
+  stack-permit-info: "&7Stacking costs &f{stack_permit_cost} &7per added spawner. Hold matching spawner items and sneak-right-click this block."
+  place-upgraded-first: "&#ED4245Place upgraded or stacked spawner items before combining them with another stack."
+  not-owner: "&#ED4245Only the owner or an admin can manage that spawner."
+  upgrade-maxed: "&#57F287That upgrade is already maxed."
+  storage-upgraded: "&7Upgraded storage to tier &f{upgrade_tier} &8(&f{upgrade_multiplier}&8)&7 for &f{cost}&7."
+  speed-upgraded: "&7Upgraded speed to tier &f{upgrade_tier} &8(&f{upgrade_multiplier}&8)&7 for &f{cost}&7. Interval: &f{upgrade_interval}&7."
+  range-upgraded: "&7Upgraded range to tier &f{upgrade_tier}&7 for &f{cost}&7. Range: &f{upgrade_range} blocks&7."
+  collect-upgraded: "&7Unlocked &f{upgrade} &7for &f{cost}&7."
+  remote-collect-locked: "&#ED4245That spawner needs a higher remote collect tier from your current location."
+  remote-collected: "&7Collected &f{amount} &7item(s) from &#2b98fd{spawner} &7at &f{location}&7."
+  remote-collected-all: "&7Collected &f{amount} &7item(s) from &f{spawners} &7owned spawner(s)."
+  remote-all-locked: "&#ED4245/spawners remote all requires Collect All Owned on at least one stored spawner."
+  remote-list-empty: "&#ED4245You do not own any Spawners+ spawners."
+  remote-invalid-index: "&#ED4245Remote spawner &f#{index} &#ED4245does not exist. Use &f/spawners remote list &#ED4245to pick 1-&f{max}&#ED4245."
+  cosmetic-upgraded: "&7Unlocked cosmetic &f{upgrade} &7for &f{cost}&7."
+  cosmetic-locked: "&#ED4245That cosmetic needs &f{required_drops} &#ED4245lifetime drops. You still need &f{remaining_drops}&#ED4245."
+  block-set: "&7Linked this block as a &#2b98fd{spawner} &7spawner stack of &f{stack}&7."
+  block-removed: "&7Removed the tracked spawner block."
+  set-stack: "&7Set this spawner stack to &f{stack}&7."
+  break-denied: "&#ED4245You cannot break that spawner."
+  storage-not-empty: "&#ED4245Collect this spawner's stored loot before breaking it."
+  collected: "&7Collected &f{amount} &7item(s) from this spawner."
+  nothing-stored: "&7That spawner has no stored drops."
+  inventory-full: "&#ED4245Your inventory cannot fit those stored drops."
+  dumped: "&7Dumped &f{amount} &7item(s). Remaining stored: &f{remaining}&7."
+  saved: "&7Spawner data saved."
+  save-failed: "&#ED4245Spawner data could not be saved. Check the console for details."
+  reloaded: "&7Spawners+ reloaded."
+  status: "&7Types: &f{types}&7. Placed: &f{placed}&7. Shop: &f{shop}&7. Particles: &f{particles}&7. Economy: &f{economy}&7."
+  help: |-
+    &fSpawners+ Commands
+    &#2b98fd/spawners shop &8- &7Open the spawner shop
+    &#2b98fd/spawners list &8- &7List spawner types
+    &#2b98fd/spawners buy <type> [amount]
+    &#2b98fd/spawners info &8- &7Show stored drops for the spawner you are looking at
+    &#2b98fd/spawners collect [drop|all] [amount|all] &8- &7Collect stored drops
+    &#2b98fd/spawners upgrade <storage|speed|range|collect|cosmetic>
+    &#2b98fd/spawners remote [list [page]|all|index] &8- &7Remote collect unlocked spawners
+  usage-admin: |-
+    &fSpawners+ Admin Commands
+    &#2b98fd/spawnersplus stats
+    &#2b98fd/spawnersplus reload
+    &#2b98fd/spawnersplus save
+    &#2b98fd/spawnersplus give <player> <type> [amount]
+    &#2b98fd/spawnersplus setblock <type> [stack]
+    &#2b98fd/spawnersplus removeblock
+    &#2b98fd/spawnersplus setstack <amount>
+    &#2b98fd/spawnersplus list [type]
+    &#2b98fd/spawnersplus info <type>
+
+spawners:
+  zombie:
+    display-name: "&#57F287Zombie Spawner"
+    description:
+      - "&7Generates rotten flesh without spawning zombies."
+    icon: ROTTEN_FLESH
+    item-name: "&#57F287Zombie Spawner"
+    class: starter
+    shop-cost: 1500.0
+    generation-interval: 25s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      rotten-flesh:
+        display-name: "&fRotten Flesh"
+        material: ROTTEN_FLESH
+        min-amount: 1
+        max-amount: 3
+        chance: 1.0
+  cow:
+    display-name: "&#57F287Cow Spawner"
+    description:
+      - "&7Generates cow drops without spawning cows."
+    icon: LEATHER
+    item-name: "&#57F287Cow Spawner"
+    class: starter
+    shop-cost: 1500.0
+    generation-interval: 25s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      beef:
+        display-name: "&fRaw Beef"
+        material: BEEF
+        min-amount: 1
+        max-amount: 3
+        chance: 1.0
+      leather:
+        display-name: "&fLeather"
+        material: LEATHER
+        min-amount: 0
+        max-amount: 2
+        chance: 0.8
+  spider:
+    display-name: "&#A78BFASpider Spawner"
+    description:
+      - "&7Generates string and spider eyes."
+    icon: STRING
+    item-name: "&#A78BFASpider Spawner"
+    class: starter
+    shop-cost: 1500.0
+    generation-interval: 25s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      string:
+        display-name: "&fString"
+        material: STRING
+        min-amount: 1
+        max-amount: 2
+        chance: 1.0
+      spider-eye:
+        display-name: "&fSpider Eye"
+        material: SPIDER_EYE
+        min-amount: 0
+        max-amount: 1
+        chance: 0.35
+  skeleton:
+    display-name: "&#DCDDDE Skeleton Spawner"
+    description:
+      - "&7Generates bones and arrows."
+    icon: BONE
+    item-name: "&#DCDDDE Skeleton Spawner"
+    class: starter
+    shop-cost: 1500.0
+    generation-interval: 30s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      bone:
+        display-name: "&fBone"
+        material: BONE
+        min-amount: 1
+        max-amount: 3
+        chance: 1.0
+      arrow:
+        display-name: "&fArrow"
+        material: ARROW
+        min-amount: 0
+        max-amount: 2
+        chance: 0.7
+  blaze:
+    display-name: "&#FEE75CBlaze Spawner"
+    description:
+      - "&7Generates blaze rods."
+    icon: BLAZE_ROD
+    item-name: "&#FEE75CBlaze Spawner"
+    class: utility
+    shop-cost: 5000.0
+    generation-interval: 35s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      blaze-rod:
+        display-name: "&#FEE75CBlaze Rod"
+        material: BLAZE_ROD
+        min-amount: 0
+        max-amount: 1
+        chance: 0.75
+  creeper:
+    display-name: "&#57F287Creeper Spawner"
+    description:
+      - "&7Generates gunpowder."
+    icon: GUNPOWDER
+    item-name: "&#57F287Creeper Spawner"
+    class: utility
+    shop-cost: 5000.0
+    generation-interval: 30s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      gunpowder:
+        display-name: "&fGunpowder"
+        material: GUNPOWDER
+        min-amount: 0
+        max-amount: 2
+        chance: 0.85
+  iron-golem:
+    display-name: "&#EB459EIron Golem Spawner"
+    description:
+      - "&7Generates iron and poppies."
+    icon: IRON_INGOT
+    item-name: "&#EB459EIron Golem Spawner"
+    class: premium
+    shop-cost: 25000.0
+    generation-interval: 45s
+    player-range: 16
+    storage-capacity: 3456
+    max-stack-size: 64
+    drops:
+      iron:
+        display-name: "&fIron Ingot"
+        material: IRON_INGOT
+        min-amount: 3
+        max-amount: 5
+        chance: 1.0
+      poppy:
+        display-name: "&cPoppy"
+        material: POPPY
+        min-amount: 0
+        max-amount: 2
+        chance: 0.55

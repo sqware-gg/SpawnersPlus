@@ -1,0 +1,49 @@
+name: SpawnersPlus
+version: 0.1.0
+main: dev.spawnersplus.SpawnersPlusPlugin
+api-version: '26.2'
+author: SQWARE / Conflict
+website: https://sqware.gg
+description: Entityless loot-generator spawners with virtual storage.
+softdepend:
+  - Vault
+commands:
+  spawners:
+    description: Browse and buy Spawners+ spawners.
+    usage: /spawners [shop|list|buy|info|collect|upgrade|remote|help]
+    aliases:
+      - spawner
+  spawnersplus:
+    description: Manage Spawners+.
+    usage: /spawnersplus [stats|reload|save|give|setblock|removeblock|setstack|list|info]
+    aliases:
+      - spawneradmin
+permissions:
+  spawnersplus.use:
+    description: Allows opening the shop and owned spawner menus.
+    default: true
+  spawnersplus.buy:
+    description: Allows buying configured spawners.
+    default: true
+  spawnersplus.place:
+    description: Allows placing Spawners+ spawner items.
+    default: true
+  spawnersplus.break:
+    description: Allows breaking owned tracked spawners.
+    default: true
+  spawnersplus.dump:
+    description: Allows dumping virtual loot into the world for admin or emergency recovery.
+    default: op
+  spawnersplus.upgrade:
+    description: Allows buying spawner upgrades.
+    default: true
+  spawnersplus.admin:
+    description: Allows all Spawners+ administrative commands and ownership bypasses.
+    default: op
+    children:
+      spawnersplus.use: true
+      spawnersplus.buy: true
+      spawnersplus.place: true
+      spawnersplus.break: true
+      spawnersplus.dump: true
+      spawnersplus.upgrade: true
